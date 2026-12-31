@@ -1,12 +1,6 @@
-<<<<<<< HEAD
 .venv/
-__pycache__/
-.pytest_cache/
-*.db
-=======
 venv/
 __pycache__/
 .pytest_cache/
 *.pyc
 *.db
->>>>>>> d4b6f2405b796d5e767b5af9e2cc2e9807f31fde

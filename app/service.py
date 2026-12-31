@@ -12,7 +12,7 @@ def normalize_url(raw:str) -> str:
     if any(c.isspace() or ord(c) < 32 for c in raw):
         raise ValueError("Invalid characters in the URL")
     if "\\" in raw:
-        raise ValueError("Invalid brackets in the URL")
+        raise ValueError("Invalid backslash in the URL")
 
     parts = urlsplit(raw)
 
@@ -39,7 +39,7 @@ class CodeGenerationError(Exception):
     pass
 
 #shortening function
-def shorten_url(url: str) -> tuple[str, bool]:
+def shorten(url: str) -> tuple[str, bool]:
     normalized = normalize_url(url)
 
     #checking if the url passed already has an existing code or not

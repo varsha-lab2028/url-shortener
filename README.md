@@ -63,8 +63,8 @@ One table, `urls`:
 - Why: codes can't be guessed in sequence, and 62^7 ≈ 3.5 trillion makes collisions rare.
 
 ### Redirect status
-- The status will be `302`.
-- Why: browsers don't cache it, so every visit reaches the server and `clicks` stays accurate.
+- HTTP 302 is used for temporary redirection.
+- The `Cache-Control: no-store` header instructs caches not to store the redirect response, helping ensure subsequent visits reach the server for click counting.
 
 ### Duplicate URLs
 - Return the existing code with `200`; a new URL returns `201`.
