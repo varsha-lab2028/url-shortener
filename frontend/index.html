@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>URL Shortener</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/script.js" defer></script>
+</head>
+
+<body>
+    <main class="container">
+
+        <h1>URL Shortener</h1>
+
+        <p class="subtitle">
+            Create short, shareable links and track their clicks.
+        </p>
+
+        <form id="shorten-form">
+
+            <label for="url-input">Enter your URL</label>
+
+            <input
+                id="url-input"
+                type="text"
+                inputmode="url"
+                placeholder="https://example.com"
+                required
+            >
+
+            <button id="shorten-button" type="submit">
+                Shorten URL
+            </button>
+
+        </form>
+
+        <p id="message" role="status"></p>
+
+        <section id="result" hidden>
+
+            <h2>Your shortened URL</h2>
+
+            <div class="link-box">
+
+                <a id="short-url"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                </a>
+
+                <button id="copy-button" type="button">
+                    Copy
+                </button>
+
+            </div>
+
+            <div class="stats-heading">
+                <h2>Link statistics</h2>
+
+                <button id="refresh-button"
+                        class="secondary"
+                        type="button">
+                    Refresh
+                </button>
+            </div>
+
+            <dl class="stats-grid">
+
+                <div>
+                    <dt>Total clicks</dt>
+                    <dd id="clicks">—</dd>
+                </div>
+
+                <div>
+                    <dt>Short code</dt>
+                    <dd id="code">—</dd>
+                </div>
+
+                <div>
+                    <dt>Original URL</dt>
+                    <dd id="original-url">—</dd>
+                </div>
+
+                <div>
+                    <dt>Created at (UTC)</dt>
+                    <dd id="created-at">—</dd>
+                </div>
+
+            </dl>
+
+            <p id="stats-message" role="status"></p>
+
+        </section>
+
+    </main>
+</body>
+</html>
